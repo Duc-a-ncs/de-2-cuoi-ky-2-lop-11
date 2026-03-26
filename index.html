@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ĐỀ 2 ÔN HK2 K11</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cấu hình MathJax để hiển thị công thức Toán -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        .correct-answer { color: #15803d; font-weight: bold; }
+        .wrong-answer { color: #b91c1c; text-decoration: line-through; }
+        input[disabled] { cursor: not-allowed; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 md:p-10 rounded-lg shadow-lg">
+        <h1 class="text-3xl font-bold text-center mb-2 text-blue-700">ĐỀ 2 ÔN HK2 K11</h1>
+        <p class="text-center text-gray-500 mb-8">Môn: Toán học | Hệ thống tự động lưu tiến độ làm bài</p>
+
+        <!-- Bảng kết quả (Ẩn cho đến khi nộp bài) -->
+        <div id="result-board" class="hidden mb-8 p-6 bg-green-50 border-2 border-green-500 rounded-lg text-center">
+            <h2 class="text-2xl font-bold text-green-700 mb-2">ĐIỂM CỦA BẠN: <span id="total-score" class="text-4xl text-red-600"></span> / 10</h2>
+            <p class="text-gray-700">Phần I: <span id="score-p1"></span>đ | Phần II: <span id="score-p2"></span>đ | Phần III: <span id="score-p3"></span>đ</p>
+            <button onclick="resetTest()" class="mt-4 bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">Làm lại bài thi</button>
+        </div>
+
+        <form id="quiz-form">
+            <!-- ================= PHẦN I ================= -->
+            <h2 class="text-xl font-bold mb-4 mt-8 pb-2 border-b-2 border-blue-500 uppercase text-blue-800">Phần I. Câu trắc nghiệm nhiều phương án lựa chọn</h2>
+            <p class="mb-4 italic text-sm">Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án. (0,25đ/câu)</p>
+
+            <!-- CÂU 1 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 1. Tìm tập nghiệm S của phương trình $3^{2x+1}=\frac{1}{3}$</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    <label class="cursor-pointer"><input type="radio" name="p1_q1" value="A"> A. $S=\{0;-1\}$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q1" value="B"> B. $S=\{-1\}$.</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q1" value="C"> C. $S=\{0;1\}$.</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q1" value="D"> D. $S=\{1\}$.</label>
+                </div>
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: B</strong><br>
+                    <strong>Lời giải:</strong> $3^{2x+1} = \frac{1}{3} \Leftrightarrow 3^{2x+1} = 3^{-1} \Leftrightarrow 2x+1 = -1 \Leftrightarrow 2x = -2 \Leftrightarrow x = -1$.
+                </div>
+            </div>
+
+            <!-- CÂU 2 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 2. Cho bất phương trình $(\frac{2}{3})^{x^{2}-x+1}>(\frac{2}{3})^{2x-1}$ có tập nghiệm $S=(a;b)$. Giá trị của $b-a$ bằng</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    <label class="cursor-pointer"><input type="radio" name="p1_q2" value="A"> A. -2.</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q2" value="B"> B. 1.</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q2" value="C"> C. -1.</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q2" value="D"> D. 2.</label>
+                </div>
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: B</strong><br>
+                    <strong>Lời giải:</strong> Do cơ số $\frac{2}{3} < 1$ nên bất phương trình tương đương: $x^2-x+1 < 2x-1 \Leftrightarrow x^2-3x+2 < 0 \Leftrightarrow 1 < x < 2$. Vậy $S=(1;2) \Rightarrow a=1, b=2 \Rightarrow b-a = 2-1 = 1$.
+                </div>
+            </div>
+
+            <!-- CÂU 3 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 3. Cho hàm số $y=f(x)$ có đạo hàm thỏa mãn $f^{\prime}(6)=2$ Giá trị của biểu thức $lim_{x\rightarrow6}\frac{f(x)-f(6)}{x-6}$ bằng</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    <label class="cursor-pointer"><input type="radio" name="p1_q3" value="A"> A. 12.</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q3" value="B"> B. 2.</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q3" value="C"> C. $\frac{1}{3}$.</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q3" value="D"> D. $\frac{1}{2}$</label>
+                </div>
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: B</strong><br>
+                    <strong>Lời giải:</strong> Theo định nghĩa đạo hàm của hàm số tại $x_0=6$, ta có $lim_{x\rightarrow6}\frac{f(x)-f(6)}{x-6} = f^{\prime}(6) = 2$.
+                </div>
+            </div>
+
+            <!-- CÂU 4 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 4. Tính đạo hàm của hàm số $y=(1-x^{3})^{5}$.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    <label class="cursor-pointer"><input type="radio" name="p1_q4" value="A"> A. $y^{\prime}=5x^{2}(1-x^{3})^{4}$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q4" value="B"> B. $y^{\prime}=-15x^{2}(1-x^{3})^{4}$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q4" value="C"> C. $y^{\prime}=-3x^{2}(1-x^{3})^{4}$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q4" value="D"> D. $y^{\prime}=-5x^{2}(1-x^{3})^{4}$</label>
+                </div>
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: B</strong><br>
+                    <strong>Lời giải:</strong> Áp dụng công thức đạo hàm hàm hợp $(u^n)' = n \cdot u^{n-1} \cdot u'$. Ta có: $y' = 5(1-x^3)^4 \cdot (1-x^3)' = 5(1-x^3)^4 \cdot (-3x^2) = -15x^2(1-x^3)^4$.
+                </div>
+            </div>
+
+            <!-- CÂU 5 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 5. Hàm số $y=e^{2x}$ có đạo hàm là</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    <label class="cursor-pointer"><input type="radio" name="p1_q5" value="A"> A. $e^{2x}$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q5" value="B"> B. $(2+x)e^{x}$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q5" value="C"> C. $2xe^{x}$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q5" value="D"> D. $2e^{2x}$</label>
+                </div>
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: D</strong><br>
+                    <strong>Lời giải:</strong> Áp dụng công thức $(e^u)' = u' \cdot e^u$. Ta có: $y' = (2x)' \cdot e^{2x} = 2e^{2x}$.
+                </div>
+            </div>
+
+            <!-- CÂU 6 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 6. Tính đạo hàm của hàm số $y=\sin~x+\cos~x$.</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    <label class="cursor-pointer"><input type="radio" name="p1_q6" value="A"> A. $y^{\prime}=\sin~x-\cos~x$.</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q6" value="B"> B. $y^{\prime}=\sin~x~\cos~x$.</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q6" value="C"> C. $y^{\prime}=\cos~x-\sin~x$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q6" value="D"> D. $y^{\prime}=\sin~x+\cos~x$.</label>
+                </div>
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: C</strong><br>
+                    <strong>Lời giải:</strong> Áp dụng công thức đạo hàm lượng giác: $(\sin x)' = \cos x$ và $(\cos x)' = -\sin x$. Vậy $y' = \cos x - \sin x$.
+                </div>
+            </div>
+
+            <!-- CÂU 7 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 7. Tập nghiệm của bất phương trình $log_{2}x>log_{2}(2x+1)$ là</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    <label class="cursor-pointer"><input type="radio" name="p1_q7" value="A"> A. $S=(-\frac{1}{2},0)$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q7" value="B"> B. $S=(1,3)$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q7" value="C"> C. $S=\emptyset$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q7" value="D"> D. $S=(-\infty,-1)$</label>
+                </div>
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: C</strong><br>
+                    <strong>Lời giải:</strong> Điều kiện: $x > 0$ và $2x+1 > 0 \Leftrightarrow x > 0$. Do cơ số $2 > 1$ nên bất phương trình tương đương: $x > 2x + 1 \Leftrightarrow x < -1$. Kết hợp với điều kiện $x > 0$ ta thấy vô lý. Vậy $S=\emptyset$.
+                </div>
+            </div>
+
+            <!-- CÂU 8 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 8. Thể tích của khối lăng trụ tam giác đều có tất cả các cạnh đều bằng a là</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    <label class="cursor-pointer"><input type="radio" name="p1_q8" value="A"> A. $\frac{a^{3}\sqrt{2}}{3}.$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q8" value="B"> B. $\frac{a^{3}\sqrt{3}}{4}$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q8" value="C"> C. $\frac{a^{3}\sqrt{2}}{2}$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q8" value="D"> D. $\frac{a^{3}\sqrt{3}}{3}$</label>
+                </div>
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: B</strong><br>
+                    <strong>Lời giải:</strong> Diện tích đáy là tam giác đều cạnh $a \Rightarrow B = \frac{a^2\sqrt{3}}{4}$. Chiều cao lăng trụ $h=a$. Thể tích $V = B \cdot h = \frac{a^2\sqrt{3}}{4} \cdot a = \frac{a^3\sqrt{3}}{4}$.
+                </div>
+            </div>
+
+            <!-- CÂU 9 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 9. Cho hình chóp S.ABCD có đáy là hình chữ nhật và SA vuông góc với mặt phẳng (ABCD). Góc giữa đường thẳng SD và mặt phẳng (ABCD) là góc nào sau đây?</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    <label class="cursor-pointer"><input type="radio" name="p1_q9" value="A"> A. SDC.</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q9" value="B"> B. SCD.</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q9" value="C"> C. DSA.</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q9" value="D"> D. SDA.</label>
+                </div>
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: D</strong><br>
+                    <strong>Lời giải:</strong> Vì $SA \perp (ABCD)$ nên A là hình chiếu vuông góc của S lên (ABCD). Do đó AD là hình chiếu của SD lên (ABCD). Góc giữa SD và (ABCD) chính là góc giữa SD và AD, tức là góc $\widehat{SDA}$.
+                </div>
+            </div>
+
+            <!-- CÂU 10 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 10. Cho hình chóp S.ABCD có đáy là hình thang vuông tại A và B, $AB=BC=1$, $AD=2$ Cạnh bên $SA=2$ và vuông góc với đáy. Thể tích khối chóp S.ABCD là</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    <label class="cursor-pointer"><input type="radio" name="p1_q10" value="A"> A. $V=1$.</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q10" value="B"> B. $V=\frac{1}{3}$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q10" value="C"> C. $V=\frac{\sqrt{3}}{2}$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q10" value="D"> D. $V=2.$</label>
+                </div>
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: A</strong><br>
+                    <strong>Lời giải:</strong> Diện tích hình thang vuông $ABCD$ là $S_{ABCD} = \frac{(AD+BC)\cdot AB}{2} = \frac{(2+1)\cdot 1}{2} = \frac{3}{2}$. Chiều cao $SA = 2$. Thể tích khối chóp $V = \frac{1}{3} \cdot SA \cdot S_{ABCD} = \frac{1}{3} \cdot 2 \cdot \frac{3}{2} = 1$.
+                </div>
+            </div>
+
+            <!-- CÂU 11 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 11. Cho A và B là hai biến cố thỏa mãn $P(A)=0,4$; $P(B)=0,5$ và $P(A\cup B)=0,6$. Tính xác suất của biến cố AB.</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    <label class="cursor-pointer"><input type="radio" name="p1_q11" value="A"> A. 0,2.</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q11" value="B"> B. 0,3.</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q11" value="C"> C. 0,4.</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q11" value="D"> D. 0,65</label>
+                </div>
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: B</strong><br>
+                    <strong>Lời giải:</strong> Theo công thức cộng xác suất: $P(A\cup B) = P(A) + P(B) - P(AB) \Rightarrow P(AB) = P(A) + P(B) - P(A\cup B) = 0,4 + 0,5 - 0,6 = 0,3$.
+                </div>
+            </div>
+
+            <!-- CÂU 12 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 12. Cho A, B là hai biến cố xung khắc. Biết $P(A)=\frac{1}{5}$, $P(A\cup B)=\frac{1}{3}.$ Tính $P(B)$.</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    <label class="cursor-pointer"><input type="radio" name="p1_q12" value="A"> A. $\frac{3}{5}$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q12" value="B"> B. $\frac{8}{15}$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q12" value="C"> C. $\frac{2}{15}$</label>
+                    <label class="cursor-pointer"><input type="radio" name="p1_q12" value="D"> D. $\frac{1}{15}$</label>
+                </div>
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: C</strong><br>
+                    <strong>Lời giải:</strong> Vì A, B xung khắc nên $P(A\cup B) = P(A) + P(B) \Rightarrow P(B) = P(A\cup B) - P(A) = \frac{1}{3} - \frac{1}{5} = \frac{2}{15}$.
+                </div>
+            </div>
+
+            <!-- ================= PHẦN II ================= -->
+            <h2 class="text-xl font-bold mb-4 mt-12 pb-2 border-b-2 border-blue-500 uppercase text-blue-800">Phần II. Câu trắc nghiệm đúng sai</h2>
+            <p class="mb-4 italic text-sm">Thí sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.<br>
+            Điểm: Đúng 1 ý: 0,1đ | Đúng 2 ý: 0,25đ | Đúng 3 ý: 0,5đ | Đúng cả 4 ý: 1,0đ</p>
+
+            <!-- CÂU 1 -->
+            <div class="mb-8 p-0 bg-white rounded shadow-sm border border-gray-200 overflow-hidden">
+                <div class="bg-gray-100 p-4 border-b border-gray-200">
+                    <p class="font-bold">Câu 1. Một vật chuyển động thẳng xác định bởi phương trình $s=s(t)=t^{3}-3t^{2}-9t$ trong đó t được tính bằng giây và S được tính bằng mét. Khi đó:</p>
+                </div>
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-blue-50">
+                            <th class="border-b border-gray-300 py-3 px-4">Phát biểu</th>
+                            <th class="border-b border-gray-300 py-3 px-2 w-20 text-center">Đúng</th>
+                            <th class="border-b border-gray-300 py-3 px-2 w-20 text-center">Sai</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border-b border-gray-200 py-3 px-4">a) Vận tốc của vật tại thời điểm $t=5s$ là $36m/s.$</td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q1_a" value="Đúng"></td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q1_a" value="Sai"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border-b border-gray-200 py-3 px-4">b) Gia tốc của vật tại thời điểm $t=3s$ là $6m/s^{2}$.</td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q1_b" value="Đúng"></td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q1_b" value="Sai"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border-b border-gray-200 py-3 px-4">c) Gia tốc tại thời điểm vận tốc triệt tiêu là $12m/s^{2}$.</td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q1_c" value="Đúng"></td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q1_c" value="Sai"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border-b border-gray-200 py-3 px-4">d) Vận tốc tại thời điểm gia tốc triệt tiêu là $12m/s$</td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q1_d" value="Đúng"></td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q1_d" value="Sai"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="solution hidden p-4 bg-blue-50 border-t border-blue-200 text-sm">
+                    <strong>Đáp án: a) Đúng | b) Sai | c) Đúng | d) Sai</strong><br>
+                    <strong>Lời giải:</strong><br>
+                    Ta có $v(t) = s^{\prime}(t) = 3t^2 - 6t - 9$; $a(t) = v^{\prime}(t) = 6t - 6$.<br>
+                    a) $v(5) = 3(5^2) - 6(5) - 9 = 75 - 30 - 9 = 36$ (m/s). (Đúng)<br>
+                    b) $a(3) = 6(3) - 6 = 12$ ($m/s^2$). Phát biểu ghi $6m/s^2$ là (Sai).<br>
+                    c) Vận tốc triệt tiêu $v(t) = 0 \Leftrightarrow 3t^2 - 6t - 9 = 0 \Leftrightarrow t = 3$ (do $t>0$). Tại $t=3$, $a(3) = 12$ ($m/s^2$). (Đúng)<br>
+                    d) Gia tốc triệt tiêu $a(t) = 0 \Leftrightarrow 6t - 6 = 0 \Leftrightarrow t = 1$. Tại $t=1$, $v(1) = 3 - 6 - 9 = -12$ ($m/s$). Phát biểu ghi $12m/s$ là (Sai).
+                </div>
+            </div>
+
+            <!-- CÂU 2 -->
+            <div class="mb-8 p-0 bg-white rounded shadow-sm border border-gray-200 overflow-hidden">
+                <div class="bg-gray-100 p-4 border-b border-gray-200">
+                    <p class="font-bold">Câu 2. Cho bất phương trình $\log_{\frac{e}{3}} 2x < \log_{\frac{e}{3}} (9-x)$. Khi đó</p>
+                </div>
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-blue-50">
+                            <th class="border-b border-gray-300 py-3 px-4">Phát biểu</th>
+                            <th class="border-b border-gray-300 py-3 px-2 w-20 text-center">Đúng</th>
+                            <th class="border-b border-gray-300 py-3 px-2 w-20 text-center">Sai</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border-b border-gray-200 py-3 px-4">a) Điều kiện xác định của bất phương trình $0 < x < 9$.</td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q2_a" value="Đúng"></td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q2_a" value="Sai"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border-b border-gray-200 py-3 px-4">b) Bất phương trình tương đương với bất phương trình $2x < 9-x$ .</td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q2_b" value="Đúng"></td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q2_b" value="Sai"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border-b border-gray-200 py-3 px-4">c) Tập nghiệm bất phương trình là $(3;9)$.</td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q2_c" value="Đúng"></td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q2_c" value="Sai"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border-b border-gray-200 py-3 px-4">d) Số nghiệm nguyên của bất phương trình là 3.</td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q2_d" value="Đúng"></td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q2_d" value="Sai"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="solution hidden p-4 bg-blue-50 border-t border-blue-200 text-sm">
+                    <strong>Đáp án: a) Đúng | b) Sai | c) Đúng | d) Sai</strong><br>
+                    <strong>Lời giải:</strong><br>
+                    a) Điều kiện: $\begin{cases} 2x > 0 \\ 9-x > 0 \end{cases} \Leftrightarrow 0 < x < 9$. (Đúng)<br>
+                    b) Do cơ số $\frac{e}{3} \approx 0.906 < 1$, bất phương trình đổi chiều thành $2x > 9-x$. (Sai)<br>
+                    c) $2x > 9-x \Leftrightarrow 3x > 9 \Leftrightarrow x > 3$. Kết hợp ĐK $0 < x < 9$ ta có $x \in (3; 9)$. (Đúng)<br>
+                    d) Các nghiệm nguyên trong $(3; 9)$ là: $4, 5, 6, 7, 8$ (có 5 nghiệm nguyên). (Sai)
+                </div>
+            </div>
+
+            <!-- CÂU 3 -->
+            <div class="mb-8 p-0 bg-white rounded shadow-sm border border-gray-200 overflow-hidden">
+                <div class="bg-gray-100 p-4 border-b border-gray-200">
+                    <p class="font-bold">Câu 3. Cho hình chóp S.ABCD có SA $\perp$ (ABCD), $SA=a\sqrt{3},$ ABCD là hình vuông cạnh bằng a. Khi đó:</p>
+                </div>
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-blue-50">
+                            <th class="border-b border-gray-300 py-3 px-4">Phát biểu</th>
+                            <th class="border-b border-gray-300 py-3 px-2 w-20 text-center">Đúng</th>
+                            <th class="border-b border-gray-300 py-3 px-2 w-20 text-center">Sai</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border-b border-gray-200 py-3 px-4">a) $d(A,(SBC))=\frac{\sqrt{3}}{3}a$</td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q3_a" value="Đúng"></td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q3_a" value="Sai"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border-b border-gray-200 py-3 px-4">b) $AD//(SBC)$</td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q3_b" value="Đúng"></td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q3_b" value="Sai"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border-b border-gray-200 py-3 px-4">c) $d(D,(SBC))=\frac{\sqrt{3}}{2}a$</td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q3_c" value="Đúng"></td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q3_c" value="Sai"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border-b border-gray-200 py-3 px-4">d) Gọi M là trung điểm SA. Khi đó: $d(M,(SBC))=\frac{\sqrt{3}}{4}a$</td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q3_d" value="Đúng"></td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q3_d" value="Sai"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="solution hidden p-4 bg-blue-50 border-t border-blue-200 text-sm">
+                    <strong>Đáp án: a) Sai | b) Đúng | c) Đúng | d) Đúng</strong><br>
+                    <strong>Lời giải:</strong><br>
+                    a) Kẻ $AK \perp SB$. Vì $BC \perp (SAB)$ nên $BC \perp AK$. Suy ra $AK \perp (SBC)$, do đó $d(A,(SBC)) = AK$. Ta có $\frac{1}{AK^2} = \frac{1}{SA^2} + \frac{1}{AB^2} = \frac{1}{3a^2} + \frac{1}{a^2} = \frac{4}{3a^2} \Rightarrow AK = \frac{a\sqrt{3}}{2}$. (Sai)<br>
+                    b) $AD // BC$ mà $BC \subset (SBC)$ nên $AD // (SBC)$. (Đúng)<br>
+                    c) Vì $AD // (SBC)$ nên $d(D, (SBC)) = d(A, (SBC)) = \frac{a\sqrt{3}}{2}$. (Đúng)<br>
+                    d) M là trung điểm SA, giao điểm của AM với (SBC) là B? Không, giao điểm của đường thẳng chứa SA (là SA) với (SBC) tại B. $d(M, (SBC)) / d(A, (SBC)) = MB / AB$? Không, kẻ $MH \perp SB \Rightarrow MH // AK \Rightarrow MH = \frac{1}{2}AK = \frac{a\sqrt{3}}{4}$. (Đúng)
+                </div>
+            </div>
+
+            <!-- CÂU 4 -->
+            <div class="mb-8 p-0 bg-white rounded shadow-sm border border-gray-200 overflow-hidden">
+                <div class="bg-gray-100 p-4 border-b border-gray-200">
+                    <p class="font-bold">Câu 4. Một chiếc máy bay có 2 động cơ I, II. Xác suất để động cơ 1 hoạt động bình thường là 0,95. Xác suất để động cơ II bị hỏng là 0,1. Khi đó:</p>
+                </div>
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-blue-50">
+                            <th class="border-b border-gray-300 py-3 px-4">Phát biểu</th>
+                            <th class="border-b border-gray-300 py-3 px-2 w-20 text-center">Đúng</th>
+                            <th class="border-b border-gray-300 py-3 px-2 w-20 text-center">Sai</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border-b border-gray-200 py-3 px-4">a) xác suất hai động cơ điều hoạt động bình thương là 0,855</td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q4_a" value="Đúng"></td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q4_a" value="Sai"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border-b border-gray-200 py-3 px-4">b) xác suất hai động cơ điều bị hỏng là 0,005</td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q4_b" value="Đúng"></td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q4_b" value="Sai"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border-b border-gray-200 py-3 px-4">c) Xác suất để động cơ 1 hoạt động, động cơ II hỏng là 0,095.</td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q4_c" value="Đúng"></td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q4_c" value="Sai"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border-b border-gray-200 py-3 px-4">d) xác suất ít nhất một động cơ hoạt động là 0,905</td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q4_d" value="Đúng"></td>
+                            <td class="border-b border-gray-200 py-3 px-2 text-center"><input type="radio" class="w-5 h-5 cursor-pointer" name="p2_q4_d" value="Sai"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="solution hidden p-4 bg-blue-50 border-t border-blue-200 text-sm">
+                    <strong>Đáp án: a) Đúng | b) Đúng | c) Đúng | d) Sai</strong><br>
+                    <strong>Lời giải:</strong><br>
+                    Động cơ I: Hoạt động ($I_h$) = 0.95; Hỏng ($I_x$) = 0.05.<br>
+                    Động cơ II: Hoạt động ($II_h$) = 0.9; Hỏng ($II_x$) = 0.1.<br>
+                    a) Cả hai hoạt động: $P(I_h) \cdot P(II_h) = 0.95 \cdot 0.9 = 0.855$. (Đúng)<br>
+                    b) Cả hai hỏng: $P(I_x) \cdot P(II_x) = 0.05 \cdot 0.1 = 0.005$. (Đúng)<br>
+                    c) I hoạt động, II hỏng: $P(I_h) \cdot P(II_x) = 0.95 \cdot 0.1 = 0.095$. (Đúng)<br>
+                    d) Ít nhất một động cơ hoạt động = 1 - P(cả hai hỏng) = $1 - 0.005 = 0.995$. Phát biểu ghi 0,905. (Sai)
+                </div>
+            </div>
+
+            <!-- ================= PHẦN III ================= -->
+            <h2 class="text-xl font-bold mb-4 mt-12 pb-2 border-b-2 border-blue-500 uppercase text-blue-800">Phần III. Câu trắc nghiệm trả lời ngắn</h2>
+            <p class="mb-4 italic text-sm">Thí sinh trả lời từ câu 1 đến câu 6. Ghi đáp án ở dạng số/thập phân. (0,5đ/câu)</p>
+
+            <!-- CÂU 1 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 1. Một vật chuyển động trong 1 giờ với vận tốc v $(km/h)$ phụ thuộc vào thời gian t (h) có đồ thị vận tốc như hình bên. Trong khoảng thời gian 1 giờ kể từ khi bắt đầu chuyển động, đồ thị đó là một phần của đường parabol có đỉnh $I(\frac{1}{2};8)$ và trục đối xứng song song với trục tung. Tính gia tốc của vật lúc $t=0,25(h)$</p>
+                
+                <!-- Khu vực chèn hình ảnh theo yêu cầu -->
+                <div class="my-4 text-center bg-white p-2 border border-gray-300 rounded inline-block">
+                    <img src="2III1.png" alt="Đồ thị vận tốc" onerror="this.outerHTML='<div class=\'p-4 bg-gray-200 text-gray-500 italic border border-dashed border-gray-400\'>[Vui lòng đặt file ảnh 2III1.png cùng thư mục với file HTML để hiển thị]</div>'" class="max-w-full h-auto rounded">
+                </div>
+
+                <input type="text" name="p3_q1" class="border border-gray-300 rounded px-3 py-2 w-full md:w-1/2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Nhập đáp án của bạn...">
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: 16</strong><br>
+                    <strong>Lời giải:</strong> Hàm vận tốc có dạng parabol $v(t) = at^2 + bt + c$.<br>
+                    Đồ thị đi qua gốc tọa độ $(0, 0) \Rightarrow c = 0$.<br>
+                    Đỉnh $I(\frac{1}{2}, 8) \Rightarrow -\frac{b}{2a} = \frac{1}{2} \Rightarrow b = -a$.<br>
+                    Và thay tọa độ đỉnh vào hàm số: $a(\frac{1}{4}) + b(\frac{1}{2}) = 8 \Rightarrow \frac{1}{4}a - \frac{1}{2}a = 8 \Rightarrow -\frac{1}{4}a = 8 \Rightarrow a = -32 \Rightarrow b = 32$.<br>
+                    Vậy $v(t) = -32t^2 + 32t$.<br>
+                    Gia tốc $a(t) = v^{\prime}(t) = -64t + 32$. Tại $t = 0.25 (h)$, $a(0.25) = -64(0.25) + 32 = -16 + 32 = 16 (km/h^2)$.
+                </div>
+            </div>
+
+            <!-- CÂU 2 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 2. Phương trình tiếp tuyến của đường cong $y=x^{3}$ tại điểm có tung độ bằng 8 có dạng $y=ax+b$ . Khi đó $a+b$ bằng bao nhiêu ?</p>
+                <input type="text" name="p3_q2" class="border border-gray-300 rounded px-3 py-2 w-full md:w-1/2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Nhập đáp án của bạn...">
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: -4</strong><br>
+                    <strong>Lời giải:</strong> Điểm có tung độ $y=8 \Rightarrow x^3=8 \Rightarrow x=2$. Tọa độ tiếp điểm là $(2; 8)$.<br>
+                    $y^{\prime} = 3x^2 \Rightarrow y^{\prime}(2) = 3(2^2) = 12$.<br>
+                    Phương trình tiếp tuyến: $y = 12(x - 2) + 8 = 12x - 16$. Suy ra $a=12, b=-16 \Rightarrow a+b = -4$.
+                </div>
+            </div>
+
+            <!-- CÂU 3 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 3. Một mô hình Kim tự tháp bằng kim loại là một hình chóp đều có chiều cao bằng 10 cm, đáy là hình vuông cạnh 10 cm. Thể tích khối chóp mô hình kim tự tháp bằng bao nhiêu cm³? (Làm tròn kết quả đến hàng đơn vị)</p>
+                <input type="text" name="p3_q3" class="border border-gray-300 rounded px-3 py-2 w-full md:w-1/2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Nhập đáp án của bạn...">
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: 333</strong><br>
+                    <strong>Lời giải:</strong> Diện tích đáy $S = 10 \times 10 = 100\text{ (cm}^2\text{)}$. Chiều cao $h = 10\text{ (cm)}$.<br>
+                    Thể tích $V = \frac{1}{3} \cdot S \cdot h = \frac{1}{3} \cdot 100 \cdot 10 = \frac{1000}{3} \approx 333.33$. Làm tròn đến hàng đơn vị là 333.
+                </div>
+            </div>
+
+            <!-- CÂU 4 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 4. Kim tự tháp Memphis tại bang Tennessee (Mỹ) có dạng hình chóp tứ giác đều với chiều cao 98m và cạnh đáy 180m. Số đo góc nhị diện tạo bởi mặt bên và mặt đáy của kim tự tháp đó bằng bao nhiêu độ? Kết quả làm tròn đến hàng phần mười.</p>
+                <input type="text" name="p3_q4" class="border border-gray-300 rounded px-3 py-2 w-full md:w-1/2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Nhập đáp án của bạn... (VD: 47.4)">
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: 47.4</strong> (hoặc 47,4)<br>
+                    <strong>Lời giải:</strong> Gọi chóp tứ giác đều là S.ABCD, O là tâm đáy, M là trung điểm CD. Góc nhị diện giữa mặt bên và mặt đáy là góc $\widehat{SMO}$.<br>
+                    Ta có $SO = 98m, OM = 180 / 2 = 90m$.<br>
+                    $\tan \widehat{SMO} = \frac{SO}{OM} = \frac{98}{90} = \frac{49}{45} \Rightarrow \widehat{SMO} \approx 47.436^{\circ}$. Làm tròn đến hàng phần mười là 47.4.
+                </div>
+            </div>
+
+            <!-- CÂU 5 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 5. Ba xạ thủ $A_{1}, A_{2}, A_{3}$ độc lập với nhau cùng nổ súng bắn vào mục tiêu. Biết rằng xác suất bắn trúng mục tiêu của $A_{1}, A_{2}, A_{3}$ tương ứng là 0,7; 0,6 và 0,5. Tính xác suất để có ít nhất một xạ thủ bắn trúng.</p>
+                <input type="text" name="p3_q5" class="border border-gray-300 rounded px-3 py-2 w-full md:w-1/2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Nhập đáp án của bạn...">
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: 0.94</strong> (hoặc 0,94)<br>
+                    <strong>Lời giải:</strong> Xác suất cả 3 xạ thủ cùng bắn trượt là $P(\text{Trượt}) = (1 - 0.7)(1 - 0.6)(1 - 0.5) = 0.3 \times 0.4 \times 0.5 = 0.06$.<br>
+                    Xác suất có ít nhất một xạ thủ bắn trúng là $P(\text{Ít nhất 1 trúng}) = 1 - 0.06 = 0.94$.
+                </div>
+            </div>
+
+            <!-- CÂU 6 -->
+            <div class="mb-6 p-4 bg-gray-50 rounded shadow-sm border border-gray-200">
+                <p class="font-bold mb-2">Câu 6. Từ một lớp có 40 bạn trong đó có 18 bạn nữ, thầy giáo chủ nhiệm muốn chọn ra 5 bạn để bầu vào ban cán sự của lớp. Xác suất để 5 bạn được chọn có ít nhất 3 bạn nữ là $\frac{a}{b}$ (a, b là 2 số nguyên tố cùng nhau). Tính hiệu $b-a$ ?</p>
+                <input type="text" name="p3_q6" class="border border-gray-300 rounded px-3 py-2 w-full md:w-1/2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Nhập đáp án của bạn...">
+                <div class="solution hidden mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 text-sm">
+                    <strong>Đáp án đúng: 5467</strong><br>
+                    <strong>Lời giải:</strong> Số phần tử không gian mẫu $n(\Omega) = C_{40}^5 = 658008$.<br>
+                    Lớp có 18 nữ và 22 nam. Chọn 5 bạn có ít nhất 3 nữ (các trường hợp: 3 nữ 2 nam, 4 nữ 1 nam, 5 nữ):<br>
+                    $n(A) = C_{18}^3 \cdot C_{22}^2 + C_{18}^4 \cdot C_{22}^1 + C_{18}^5 = (816 \times 231) + (3060 \times 22) + 8568 = 188496 + 67320 + 8568 = 264384$.<br>
+                    Xác suất $P = \frac{264384}{658008} = \frac{3672}{9139}$. Vậy $a = 3672, b = 9139 \Rightarrow b - a = 9139 - 3672 = 5467$.
+                </div>
+            </div>
+
+            <!-- Nút Nộp Bài -->
+            <div class="text-center mt-10">
+                <button type="button" id="submit-btn" onclick="finishTest()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg text-lg transition duration-300">
+                    KẾT THÚC VÀ XEM ĐIỂM
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- MÃ JAVASCRIPT XỬ LÝ LƯU TRỮ VÀ CHẤM ĐIỂM -->
+    <script>
+        const STORAGE_KEY = 'hk2_k11_de2_answers';
+
+        // Bộ đáp án chuẩn
+        const correctAnswers = {
+            // Phần 1
+            p1_q1: 'B', p1_q2: 'B', p1_q3: 'B', p1_q4: 'B', p1_q5: 'D', p1_q6: 'C',
+            p1_q7: 'C', p1_q8: 'B', p1_q9: 'D', p1_q10: 'A', p1_q11: 'B', p1_q12: 'C',
+            
+            // Phần 2
+            p2_q1_a: 'Đúng', p2_q1_b: 'Sai', p2_q1_c: 'Đúng', p2_q1_d: 'Sai',
+            p2_q2_a: 'Đúng', p2_q2_b: 'Sai', p2_q2_c: 'Đúng', p2_q2_d: 'Sai',
+            p2_q3_a: 'Sai', p2_q3_b: 'Đúng', p2_q3_c: 'Đúng', p2_q3_d: 'Đúng',
+            p2_q4_a: 'Đúng', p2_q4_b: 'Đúng', p2_q4_c: 'Đúng', p2_q4_d: 'Sai',
+
+            // Phần 3
+            p3_q1: ['16'], 
+            p3_q2: ['-4'], 
+            p3_q3: ['333'], 
+            p3_q4: ['47.4', '47,4'], 
+            p3_q5: ['0.94', '0,94'], 
+            p3_q6: ['5467'] 
+        };
+
+        // Chạy khi trang tải xong
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAnswers();
+            setupAutoSave();
+            
+            // Kiểm tra xem đã nộp bài trước đó chưa (nếu muốn giữ trạng thái đã nộp)
+            if(localStorage.getItem(STORAGE_KEY + '_submitted') === 'true') {
+                finishTest(true);
+            }
+        });
+
+        // Tự động lưu khi có thay đổi
+        function setupAutoSave() {
+            const form = document.getElementById('quiz-form');
+            form.addEventListener('change', (e) => {
+                if(e.target.name) {
+                    saveToLocal();
+                }
+            });
+            form.addEventListener('input', (e) => {
+                if(e.target.type === 'text') {
+                    saveToLocal();
+                }
+            });
+        }
+
+        function saveToLocal() {
+            const formData = new FormData(document.getElementById('quiz-form'));
+            const answers = {};
+            for (let [key, value] of formData.entries()) {
+                answers[key] = value;
+            }
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+            } catch (e) {
+                console.warn("Trình duyệt chặn LocalStorage trong iframe.");
+            }
+        }
+
+        function loadAnswers() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const answers = JSON.parse(saved);
+                    for (const key in answers) {
+                        const inputs = document.getElementsByName(key);
+                        if(inputs.length === 0) continue;
+                        
+                        if (inputs[0].type === 'radio') {
+                            for (const radio of inputs) {
+                                if (radio.value === answers[key]) radio.checked = true;
+                            }
+                        } else if (inputs[0].type === 'text') {
+                            inputs[0].value = answers[key];
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn("Trình duyệt chặn LocalStorage trong iframe.");
+            }
+        }
+
+        function finishTest(isAutoLoad = false) {
+            const formData = new FormData(document.getElementById('quiz-form'));
+            let scoreP1 = 0;
+            let scoreP2 = 0;
+            let scoreP3 = 0;
+
+            // Chấm Phần 1 (0.25 điểm / câu)
+            for(let i=1; i<=12; i++) {
+                const ans = formData.get('p1_q' + i);
+                if (ans === correctAnswers['p1_q' + i]) {
+                    scoreP1 += 0.25;
+                }
+            }
+
+            // Chấm Phần 2 (Thang điểm: 1 đúng=0.1, 2 đúng=0.25, 3 đúng=0.5, 4 đúng=1.0)
+            for(let i=1; i<=4; i++) {
+                let correctCount = 0;
+                ['a', 'b', 'c', 'd'].forEach(part => {
+                    const key = `p2_q${i}_${part}`;
+                    if (formData.get(key) === correctAnswers[key]) {
+                        correctCount++;
+                    }
+                });
+                if (correctCount === 4) scoreP2 += 1.0;
+                else if (correctCount === 3) scoreP2 += 0.5;
+                else if (correctCount === 2) scoreP2 += 0.25;
+                else if (correctCount === 1) scoreP2 += 0.1;
+            }
+
+            // Chấm Phần 3 (0.5 điểm / câu)
+            for(let i=1; i<=6; i++) {
+                const ansStr = (formData.get('p3_q' + i) || '').trim().toLowerCase();
+                if (correctAnswers['p3_q' + i].includes(ansStr) && ansStr !== '') {
+                    scoreP3 += 0.5;
+                }
+            }
+
+            // Tổng kết
+            const totalScore = scoreP1 + scoreP2 + scoreP3;
+            document.getElementById('score-p1').innerText = scoreP1.toFixed(2);
+            document.getElementById('score-p2').innerText = scoreP2.toFixed(2);
+            document.getElementById('score-p3').innerText = scoreP3.toFixed(2);
+            document.getElementById('total-score').innerText = totalScore.toFixed(2);
+
+            // Giao diện sau khi nộp
+            document.getElementById('result-board').classList.remove('hidden');
+            document.getElementById('submit-btn').classList.add('hidden');
+            
+            // Hiển thị lời giải
+            const solutions = document.querySelectorAll('.solution');
+            solutions.forEach(sol => sol.classList.remove('hidden'));
+
+            // Khoá form (disable các input)
+            const allInputs = document.querySelectorAll('input');
+            allInputs.forEach(input => input.disabled = true);
+
+            // Đánh dấu css cho Phần 1 và 2 để user dễ nhìn
+            highlightAnswers(formData);
+
+            if(!isAutoLoad) {
+                try {
+                    localStorage.setItem(STORAGE_KEY + '_submitted', 'true');
+                } catch(e) {}
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function highlightAnswers(formData) {
+            // Phần 1
+            for(let i=1; i<=12; i++) {
+                const key = 'p1_q' + i;
+                const userAns = formData.get(key);
+                const correct = correctAnswers[key];
+                const inputs = document.getElementsByName(key);
+                inputs.forEach(input => {
+                    const label = input.parentElement;
+                    if(input.value === correct) label.classList.add('correct-answer');
+                    else if(input.value === userAns) label.classList.add('wrong-answer');
+                });
+            }
+        }
+
+        function resetTest() {
+            if(confirm('Bạn có chắc chắn muốn xóa toàn bộ đáp án và làm lại từ đầu?')) {
+                try {
+                    localStorage.removeItem(STORAGE_KEY);
+                    localStorage.removeItem(STORAGE_KEY + '_submitted');
+                } catch(e){}
+                window.location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
